@@ -1,1 +1,239 @@
-/* You can add global styles to this file, and also import other style files */
+/* ═══════════════════════════════════════════════════════════
+   BAYANIHAN BOARD – Global Styles & Design System
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── CSS Reset ─── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ─── Design Tokens – Light Theme ─── */
+:root,
+[data-theme="light"] {
+  --color-primary: #2D6A4F;
+  --color-primary-light: #40916C;
+  --color-primary-lighter: #52B788;
+  --color-primary-lightest: #95D5B2;
+  --color-primary-pale: #D8F3DC;
+
+  --color-secondary: #DDA15E;
+  --color-secondary-light: #E9C46A;
+  --color-accent: #F4D35E;
+  --color-accent-warm: #C17A4A;
+
+  --color-bg: #FEFAE0;
+  --color-bg-alt: #F5F0E1;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #F8FFF5;
+
+  --color-text: #2C1810;
+  --color-text-secondary: #6B5B4E;
+  --color-text-muted: #9B8A7D;
+  --color-text-inverse: #FFFFFF;
+
+  --color-border: #E0D5C7;
+  --color-border-light: #F0E8DA;
+
+  --color-need-help: #E76F51;
+  --color-need-help-bg: #FDEDEB;
+  --color-can-help: #2D6A4F;
+  --color-can-help-bg: #E8F5E9;
+
+  --color-success: #2D6A4F;
+  --color-warning: #E9C46A;
+  --color-danger: #E76F51;
+  --color-info: #457B9D;
+
+  --shadow-sm: 0 1px 3px rgba(44, 24, 16, 0.06);
+  --shadow-md: 0 4px 12px rgba(44, 24, 16, 0.08);
+  --shadow-lg: 0 8px 30px rgba(44, 24, 16, 0.10);
+  --shadow-xl: 0 20px 60px rgba(44, 24, 16, 0.12);
+  --shadow-glow: 0 0 20px rgba(45, 106, 79, 0.15);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 100px;
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --navbar-bg: rgba(254, 250, 224, 0.85);
+  --navbar-blur: blur(20px);
+  --modal-backdrop: rgba(44, 24, 16, 0.5);
+
+  --gradient-hero: linear-gradient(135deg, #2D6A4F 0%, #40916C 50%, #52B788 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(45,106,79,0.03) 100%);
+  --gradient-accent: linear-gradient(135deg, #F4D35E 0%, #DDA15E 100%);
+}
+
+/* ─── Design Tokens – Dark Theme ─── */
+[data-theme="dark"] {
+  --color-primary: #52B788;
+  --color-primary-light: #74C69D;
+  --color-primary-lighter: #95D5B2;
+  --color-primary-lightest: #B7E4C7;
+  --color-primary-pale: #1A3A2A;
+
+  --color-secondary: #E9C46A;
+  --color-secondary-light: #F4D35E;
+  --color-accent: #F4D35E;
+  --color-accent-warm: #DDA15E;
+
+  --color-bg: #0F1A14;
+  --color-bg-alt: #162219;
+  --color-bg-card: #1C2E23;
+  --color-bg-card-hover: #243828;
+
+  --color-text: #E8F5E9;
+  --color-text-secondary: #A5C9B0;
+  --color-text-muted: #6B9B7A;
+  --color-text-inverse: #0F1A14;
+
+  --color-border: #2A4A35;
+  --color-border-light: #1E3628;
+
+  --color-need-help: #FF8A65;
+  --color-need-help-bg: rgba(231, 111, 81, 0.15);
+  --color-can-help: #74C69D;
+  --color-can-help-bg: rgba(45, 106, 79, 0.2);
+
+  --color-success: #74C69D;
+  --color-warning: #F4D35E;
+  --color-danger: #FF8A65;
+  --color-info: #64B5F6;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 20px rgba(82, 183, 136, 0.2);
+
+  --navbar-bg: rgba(15, 26, 20, 0.9);
+  --navbar-blur: blur(20px);
+  --modal-backdrop: rgba(0, 0, 0, 0.7);
+
+  --gradient-hero: linear-gradient(135deg, #1A3A2A 0%, #2D6A4F 50%, #1C4A35 100%);
+  --gradient-card: linear-gradient(180deg, rgba(28,46,35,0) 0%, rgba(82,183,136,0.05) 100%);
+  --gradient-accent: linear-gradient(135deg, #E9C46A 0%, #F4D35E 100%);
+}
+
+/* ─── Keyframe Animations ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.3); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-lighter);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--color-primary-lightest);
+  color: var(--color-primary);
+}
+
+/* ─── Utility Classes ─── */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  vertical-align: middle;
+}
