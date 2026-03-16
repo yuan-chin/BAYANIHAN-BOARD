@@ -1,6 +1,6 @@
 [build]
   command = "npm run build"
-  publish = "dist/bayanihan/browser"
+  publish = "dist/bayanihan/browser/browser"
 
 [[plugins]]
   package = "@netlify/angular-runtime"
